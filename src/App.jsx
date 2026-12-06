@@ -1,12 +1,10 @@
-import React from 'react'
-import RegisterLogin from './components/RegisterLogin'
+import { useState } from 'react'
+import AuthPage from './pages/AuthPage.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 
-const App = () => {
-  return (
-    <>
-      <RegisterLogin/>
-    </>
-  )
+export default function App() {
+  const [session, setSession] = useState(null) // { message, name } after login/register
+  return session
+    ? <Dashboard session={session} onLogout={() => setSession(null)} />
+    : <AuthPage onSuccess={setSession} />
 }
-
-export default App
